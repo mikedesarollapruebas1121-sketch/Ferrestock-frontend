@@ -2,7 +2,16 @@
 const campos = ['nombre', 'descripcion', 'precio', 'stock']
 
 export default function ProductoForm({ datos, categorias, cambio, guardar, cancelar }) {
+  const etiquetas = {
+  nombre: 'Nombre del producto',
+  descripcion: 'Descripción',
+  precio: 'Precio',
+  stock: 'Cantidad disponible'
+}
+  
+  
   return (
+    
     <form className="form-grid" onSubmit={guardar}>
       <h2 className="full">
         {datos.idProducto ? 'Editar' : 'Registrar'} producto
@@ -10,7 +19,7 @@ export default function ProductoForm({ datos, categorias, cambio, guardar, cance
 
       {campos.map((campo) => (
         <div className="form-group" key={campo}>
-          <label htmlFor={campo}>{campo}</label>
+          <label htmlFor={campo}>{etiquetas[campo]}</label>
           <input id={campo} name={campo} value={datos[campo] ?? ''}
             type={['precio', 'stock'].includes(campo) ? 'number' : 'text'}
             min={['precio', 'stock'].includes(campo) ? 0 : undefined}

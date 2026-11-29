@@ -16,7 +16,7 @@ export default function CategoriasCarrusel({ categorias, seleccionada, seleccion
             key={categoria.idCategoria}
             className={`ferre-category ${seleccionada === categoria.idCategoria ? 'active' : ''}`}
             onClick={() => seleccionar(categoria.idCategoria)}>
-           <img src={`/categorias/${categoria.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.jpg`}
+            <img src={`/categorias/${categoria.idCategoria}.jpg`}
               alt={categoria.nombre}
               onError={(e) => {
                 if (!e.currentTarget.src.endsWith('/default.jpg'))
