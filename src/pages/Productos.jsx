@@ -31,9 +31,14 @@ export default function Productos({ carrito, agregar, aumentar, disminuir, elimi
 
           <div className="ferre-products">
             {filtrados.map(producto => (
-              <ProductoCard key={producto.idProducto} producto={producto}
-                categorias={categorias} editar={formulario.editar}
-                eliminar={eliminar} agregar={agregar} />
+              <ProductoCard 
+              key={producto.idProducto} 
+              producto={producto}
+              categorias={categorias} 
+              editar={formulario.editar}
+              eliminar={eliminar} 
+              agregar={agregar}
+              administrar={true}/>
             ))}
           </div>
 

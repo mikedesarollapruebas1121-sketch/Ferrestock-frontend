@@ -841,3 +841,162 @@ tr:hover {
         width: 100%;
     }
 }
+
+/* Detalle del producto */
+
+.ferre-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ferre-detail img {
+  width: 100%;
+  height: 400px;
+  object-fit: contain;
+}
+
+.ferre-detail h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.ferre-detail p {
+  margin-bottom: 16px;
+}
+
+.ferre-detail .ferre-price {
+  font-size: 32px;
+}
+
+.ferre-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ferre-search input {
+  width: 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.ferre-search button {
+  padding: 10px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ferre-search button:hover {
+  background: var(--primary-hover);
+}
+
+
+/* Menú desplegable de categorías */
+
+.ferre-menu-categorias {
+  position: relative;
+}
+
+.ferre-category-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ferre-category-button:hover {
+  background: var(--primary-hover);
+}
+
+.ferre-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 240px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  z-index: 100;
+}
+
+.ferre-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ferre-dropdown button:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+/* Distribución del catálogo */
+
+.ferre-catalogo {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ferre-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.ferre-filters h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.ferre-filters h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.ferre-filters select {
+  width: 100%;
+  appearance: none;
+  
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  padding: 12px 32px 12px 12px;
+  background-position: right 12px center;
+}
+
+
+.ferre-filters button {
+  width: 100%;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+  .ferre-catalogo {
+    display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+}

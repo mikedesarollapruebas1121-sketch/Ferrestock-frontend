@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
+export default function ProductoCard({ producto, categorias, editar, eliminar, agregar, administrar = false }) {
 
-export default function ProductoCard({ producto, categorias, editar, eliminar, agregar }) {
   const idCategoria = producto.categoria?.idCategoria ?? producto.idCategoria
   const categoria = categorias.find(c => Number(c.idCategoria) === Number(idCategoria))
 
@@ -10,19 +11,19 @@ export default function ProductoCard({ producto, categorias, editar, eliminar, a
           {categoria?.nombre || 'Sin categoría'}
         </span>
 
-        <img
-          src={`/${producto.idProducto}.jpg`}
-          alt={producto.nombre}
-          className="ferre-product-image"
-          onError={(e) => {
-            if (!e.currentTarget.src.endsWith('/default.jpg')) {
-              e.currentTarget.src = '/default.jpg'
-            }
-          }}
-        />
+        <Link to={`/productos/${producto.idProducto}`}>
+       <img
+            src={`/${producto.idProducto}.jpg`}
+            alt={producto.nombre}
+            className="ferre-product-image"
+           />
+
+           </Link>
       </div>
 
+      <Link to={`/productos/${producto.idProducto}`}>
       <h3>{producto.nombre}</h3>
+      </Link>
       <p>{producto.descripcion}</p>
       <p className="ferre-price">
         ${Number(producto.precio).toLocaleString('es-CO')}
@@ -35,11 +36,12 @@ export default function ProductoCard({ producto, categorias, editar, eliminar, a
       </button>
 
       <div className="actions">
-        <button className="btn btn-secondary" type="button"
-          onClick={() => editar(producto)}>Editar</button>
-        <button className="btn btn-secondary" type="button"
-          onClick={() => eliminar(producto.idProducto)}>Eliminar</button>
-      </div>
+    <button className="btn btn-secondary" type="button"
+      onClick={() => editar(producto)}>Editar</button>
+
+    <button className="btn btn-secondary" type="button"
+      onClick={() => eliminar(producto.idProducto)}>Eliminar</button>
+       </div>
     </article>
   )
 }

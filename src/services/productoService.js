@@ -1,4 +1,3 @@
-
 const API = 'http://localhost:8080/api/producto/'
 
 async function peticion(ruta = '', metodo = 'GET', datos) {
@@ -12,6 +11,7 @@ async function peticion(ruta = '', metodo = 'GET', datos) {
 }
 
 export const listarProductos = () => peticion()
+export const obtenerProducto = (id) => peticion(id)
 export const crearProducto = (datos) => peticion('', 'POST', datos)
 export const actualizarProducto = (id, datos) =>
   peticion(id, 'PUT', datos)
