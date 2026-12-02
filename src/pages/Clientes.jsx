@@ -1,63 +1,71 @@
+import { useState } from 'react'
+import useCrud from '../hooks/useCrud.js'
+import clienteService from '../services/clienteService.js'
+import ClienteForm from '../components/ClienteForm.jsx'
 
-import { useEffect, useState } from 'react'
+export default function Clientes() {
+  const { registros, error, guardar, eliminar } = useCrud(clienteService)
+  const [cliente, setCliente] = useState(null)
 
-function Clientes() {
-  const [clientes, setClientes] = useState([])
-  const [cargando, setCargando] = useState(true)
-  const [error, setError] = useState('')
+  async function guardarCliente(datos, id) {
+  const existe = registros.some(c =>
+    String(c.documento).trim() === String(datos.documento).trim()
+    && c.idCliente !== id
+  )
 
-  useEffect(() => {
-    async function cargarClientes() {
-      try {
-        const respuesta = await fetch(
-          'http://localhost:8080/api/cliente/'
-        )
-
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar los clientes')
-        }
-
-        const datos = await respuesta.json()
-        setClientes(datos)
-      } catch (error) {
-        setError(error.message)
-      } finally {
-        setCargando(false)
-      }
-    }
-
-    cargarClientes()
-  }, [])
-
-  if (cargando) {
-    return <p>Cargando clientes...</p>
+  if (existe) {
+    alert('Ya existe un cliente registrado con este número de documento')
+    return false
   }
 
-  if (error) {
-    return <p role="alert">{error}</p>
-  }
+  return await guardar(datos, id)
+}
 
   return (
-    <main>
-      <h1>Clientes de Ferrestock</h1>
+    <main className="container ferre-main">
+      <section className="card">
+        <h1>Administración de clientes</h1>
+        <p>Total de clientes: <strong>{registros.length}</strong></p>
+        {error && <p className="ferre-error">{error}</p>}
 
-      {clientes.length === 0 ? (
-        <p>No hay clientes registrados.</p>
-      ) : (
-        <section>
-          {clientes.map((cliente) => (
-            <article key={cliente.idCliente}>
-              <h2>{cliente.nombre}</h2>
-              <p>Documento: {cliente.documento}</p>
-              <p>
-                Teléfono: {cliente.telefono || 'No registrado'}
-              </p>
-            </article>
-          ))}
-        </section>
-      )}
+        <ClienteForm key={cliente?.idCliente ?? 'nuevo'}
+          cliente={cliente}
+          guardar={guardarCliente}
+          cancelar={() => setCliente(null)} />
+      </section>
+
+      <section className="card ferre-admin-lista">
+        <h2>Clientes registrados</h2>
+        <table className="ferre-tabla">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Documento</th>
+              <th>Teléfono</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {registros.map(c => (
+              <tr key={c.idCliente}>
+                <td>{c.idCliente}</td>
+                <td>{c.nombre}</td>
+                <td>{c.documento}</td>
+                <td>{c.telefono}</td>
+                <td>
+                  <div className="actions">
+                    <button className="btn btn-secondary"
+                      onClick={() => setCliente(c)}>Editar</button>
+                    <button className="btn btn-danger"
+                      onClick={() => eliminar(c.idCliente)}>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </main>
   )
 }
-
-export default Clientes
