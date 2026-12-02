@@ -1,35 +1,33 @@
-
 import { Link } from 'react-router-dom'
+import useDashboard from '../hooks/useDashboard.js'
+import DashboardIndicadores from '../components/DashboardIndicadores.jsx'
+import DashboardAcciones from '../components/DashboardAcciones.jsx'
 
-function Dashboard() {
+export default function Dashboard() {
+  const { resumen, error } = useDashboard()
+
   return (
     <main className="container ferre-main">
-      <section className="card">
-        <h2>Panel Principal</h2>
+      <section className="ferre-dashboard-titulo">
+        <h1>Panel administrativo</h1>
         <p>Bienvenido al sistema de gestión de Ferrestock.</p>
       </section>
 
-      <section className="card">
-        <h2>Acciones rápidas</h2>
-        <p>Selecciona la sección que deseas gestionar.</p>
+      {error && <p className="ferre-error">{error}</p>}
 
-        <div className="ferre-actions">
-          <Link className="btn btn-primary" to="/productos">
-            Ver productos
-          </Link>
-          <Link className="btn btn-secondary" to="/clientes">
-            Ver clientes
-          </Link>
-          <Link className="btn btn-primary" to="/categorias">
-            Ver categorías
-          </Link>
-          <Link className="btn btn-secondary" to="/">
-            Volver al Login
-          </Link>
-        </div>
+      {!resumen && !error && <p>Cargando información...</p>}
+
+      {resumen && <DashboardIndicadores resumen={resumen} />}
+
+      <DashboardAcciones />
+
+      <section className="card ferre-dashboard-tienda">
+        <h2>Visita tu tienda</h2>
+        <p>Consulta el catálogo público de Ferrestock.</p>
+        <Link className="btn btn-primary" to="/">
+          Ver tienda
+        </Link>
       </section>
     </main>
   )
 }
-
-export default Dashboard
