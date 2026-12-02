@@ -1,7 +1,9 @@
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import MenuCategorias from './MenuCategorias.jsx'
 
-export default function NavbarPublico({ carrito, busqueda, setBusqueda, seleccionar }) {
+export default function NavbarPublico({
+  carrito, busqueda, setBusqueda, seleccionar, esVendedor, animacion
+}) {
   const cantidad = carrito.reduce((suma, p) => suma + p.cantidad, 0)
   const navigate = useNavigate()
   const location = useLocation()
@@ -19,7 +21,7 @@ export default function NavbarPublico({ carrito, busqueda, setBusqueda, seleccio
 
   return (
     <header className="ferre-header">
-      <NavLink to="/" className="ferre-brand">Ferresasweb</NavLink>
+      <NavLink to="/" className="ferre-brand">FerreStock</NavLink>
 
       <MenuCategorias
         key={location.pathname}
@@ -36,8 +38,19 @@ export default function NavbarPublico({ carrito, busqueda, setBusqueda, seleccio
       <nav className="ferre-nav">
         <NavLink to="/">Inicio</NavLink>
         <NavLink to="/catalogo">Catálogo</NavLink>
-        <NavLink to="/carrito">Carrito ({cantidad})</NavLink>
-        <NavLink to="/login">Iniciar sesión</NavLink>
+
+        <NavLink to="/carrito"
+          key={animacion}
+          className={cantidad > 0 ? 'ferre-carrito-pendiente' : ''}>
+          {cantidad > 0 ? '🛒 Finalizar compra' : 'Carrito'}
+          {' '}({cantidad})
+        </NavLink>
+
+        {esVendedor ? (
+          <NavLink to="/dashboard">Administración</NavLink>
+        ) : (
+          <NavLink to="/login">Iniciar sesión</NavLink>
+        )}
       </nav>
     </header>
   )
