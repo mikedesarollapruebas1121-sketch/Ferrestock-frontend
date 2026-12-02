@@ -1,8 +1,22 @@
 import { Link } from 'react-router-dom'
-export default function ProductoCard({ producto, categorias, editar, eliminar, agregar, administrar = false }) {
+import ImagenProducto from './ImagenProducto.jsx'
 
+export default function ProductoCard({
+  producto, categorias, editar, eliminar, agregar,
+  administrar = false, carrito = []
+}) {
   const idCategoria = producto.categoria?.idCategoria ?? producto.idCategoria
-  const categoria = categorias.find(c => Number(c.idCategoria) === Number(idCategoria))
+  const categoria = categorias.find(c =>
+    Number(c.idCategoria) === Number(idCategoria)
+  )
+
+  const productoEnCarrito = carrito.find(p =>
+    p.idProducto === producto.idProducto
+  )
+
+  const disponibles = Math.max(0,
+    producto.stock - (productoEnCarrito?.cantidad || 0)
+  )
 
   return (
     <article className="card ferre-product">
@@ -12,36 +26,64 @@ export default function ProductoCard({ producto, categorias, editar, eliminar, a
         </span>
 
         <Link to={`/productos/${producto.idProducto}`}>
-       <img
-            src={`/${producto.idProducto}.jpg`}
-            alt={producto.nombre}
+          <ImagenProducto
+            producto={producto}
             className="ferre-product-image"
-           />
-
-           </Link>
+          />
+        </Link>
       </div>
 
       <Link to={`/productos/${producto.idProducto}`}>
-      <h3>{producto.nombre}</h3>
+        <h3>{producto.nombre}</h3>
       </Link>
-      <p>{producto.descripcion}</p>
+
+      <p className="ferre-producto-descripcion">
+        {producto.descripcion}
+      </p>
+
+      <Link className="ferre-ver-detalles"
+        to={`/productos/${producto.idProducto}`}>
+        Ver detalles →
+      </Link>
+
       <p className="ferre-price">
         ${Number(producto.precio).toLocaleString('es-CO')}
       </p>
-      <p>Stock: {producto.stock}</p>
 
-      <button className="btn btn-primary" type="button"
-        onClick={() => agregar(producto)} disabled={producto.stock <= 0}>
-        Agregar al carrito
-      </button>
+      <p>Stock disponible: {administrar ? producto.stock : disponibles}</p>
 
-      <div className="actions">
-    <button className="btn btn-secondary" type="button"
-      onClick={() => editar(producto)}>Editar</button>
+      {!administrar && (
+        <button
+          className="btn btn-primary"
+          type="button"
+          onClick={() => agregar(producto)}
+          disabled={disponibles <= 0}
+        >
+          {disponibles > 0
+            ? 'Agregar al carrito'
+            : 'Sin unidades disponibles'}
+        </button>
+      )}
 
-    <button className="btn btn-secondary" type="button"
-      onClick={() => eliminar(producto.idProducto)}>Eliminar</button>
-       </div>
+      {administrar && (
+        <div className="actions">
+          <button
+            className="btn btn-secondary"
+            type="button"
+            onClick={() => editar(producto)}
+          >
+            Editar
+          </button>
+
+          <button
+            className="btn btn-secondary"
+            type="button"
+            onClick={() => eliminar(producto.idProducto)}
+          >
+            Eliminar
+          </button>
+        </div>
+      )}
     </article>
   )
 }

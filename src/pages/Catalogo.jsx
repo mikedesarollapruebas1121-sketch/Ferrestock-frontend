@@ -5,7 +5,9 @@ import FiltrosProductos from '../components/FiltrosProductos.jsx'
 import useProductos from '../hooks/useProductos.js'
 import useCategorias from '../hooks/useCategorias.js'
 
-export default function Catalogo({ agregar, busqueda, seleccionada, seleccionar }) {
+export default function Catalogo({
+  agregar, carrito, busqueda, seleccionada, seleccionar
+}) {
   const { productos, error } = useProductos()
   const categorias = useCategorias()
   const [precio, setPrecio] = useState('todos')
@@ -29,21 +31,30 @@ export default function Catalogo({ agregar, busqueda, seleccionada, seleccionar 
       />
 
       <div className="ferre-catalogo">
-        <FiltrosProductos precio={precio} setPrecio={setPrecio} />
+        <FiltrosProductos
+          precio={precio}
+          setPrecio={setPrecio}
+        />
 
         <section>
           <h2>Catálogo de productos</h2>
+
           {error && <p className="ferre-error">{error}</p>}
 
           <div className="ferre-products">
             {filtrados.map(producto => (
-              <ProductoCard key={producto.idProducto}
-                producto={producto} categorias={categorias}
-                agregar={agregar} />
+              <ProductoCard
+                key={producto.idProducto}
+                producto={producto}
+                categorias={categorias}
+                agregar={agregar}
+                carrito={carrito}
+              />
             ))}
           </div>
 
-          {filtrados.length === 0 && <p>No se encontraron productos.</p>}
+          {filtrados.length === 0 &&
+            <p>No se encontraron productos.</p>}
         </section>
       </div>
     </main>
