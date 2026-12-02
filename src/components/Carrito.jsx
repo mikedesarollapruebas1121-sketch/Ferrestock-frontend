@@ -1,33 +1,42 @@
-
 import { useState } from 'react'
 import { registrarFactura } from '../services/facturaService'
 import CarritoItem from './CarritoItem.jsx'
+import FormularioCompra from './FormularioCompra.jsx'
+import { Link } from 'react-router-dom'
 
-export default function Carrito({ productos, onAumentar, onDisminuir, onEliminar, onVaciar }) {
+export default function Carrito({
+  productos,
+  onAumentar,
+  onDisminuir,
+  onEliminar,
+  onVaciar,
+  permitirCompra = true,
+  idUsuario = 1
+}) {
   const [comprando, setComprando] = useState(false)
   const [mensaje, setMensaje] = useState('')
-  const [productosAnteriores, setProductosAnteriores] = useState(productos)
+  const [esError, setEsError] = useState(false)
+  const [mostrarFormulario, setMostrarFormulario] = useState(false)
 
-if (productosAnteriores !== productos) {
-  setProductosAnteriores(productos)
-
-  if (productos.length > 0) {
-    setMensaje('')
-  }
-}
- 
   const total = productos.reduce((suma, p) => suma + Number(p.precio) * p.cantidad, 0)
   const cantidad = productos.reduce((suma, p) => suma + p.cantidad, 0)
 
-  async function finalizarCompra() {
+  async function finalizarCompra(cliente) {
     setComprando(true)
     setMensaje('')
+    setEsError(false)
+
     try {
-      const factura = await registrarFactura(productos, 2, 2)
+      const factura = await registrarFactura(productos, idUsuario, cliente)
+
       setMensaje(`Compra registrada. Factura #${factura.idFactura}`)
+      setMostrarFormulario(false)
       onVaciar()
+
     } catch (error) {
+      setEsError(true)
       setMensaje(error.message)
+
     } finally {
       setComprando(false)
     }
@@ -56,20 +65,49 @@ if (productosAnteriores !== productos) {
         <strong>${total.toLocaleString('es-CO')}</strong>
       </div>
 
-      {productos.length > 0 && (
+      {productos.length > 0 && !mostrarFormulario && (
         <div className="actions">
-          <button className="btn btn-primary" type="button"
-            onClick={finalizarCompra} disabled={comprando}>
-            {comprando ? 'Registrando...' : 'Realizar pedido'}
-          </button>
+          {permitirCompra && (
+            <button className="btn btn-primary" type="button"
+              onClick={() => {
+                setMensaje('')
+                setMostrarFormulario(true)
+              }}>
+              Realizar pedido
+            </button>
+          )}
+          
+          
+          {!permitirCompra && (
+          <Link className="btn btn-primary" to="/carrito">
+            Finalizar compra
+          </Link>
+        )}
+
           <button className="btn btn-secondary" type="button"
-            onClick={onVaciar} disabled={comprando}>
+            onClick={onVaciar}>
             Vaciar carrito
           </button>
         </div>
       )}
 
-      {mensaje && <p className="ferre-note" role="status">{mensaje}</p>}
+      {permitirCompra && mostrarFormulario && productos.length > 0 && (
+        <FormularioCompra
+          confirmar={finalizarCompra}
+          cancelar={() => {
+            setMostrarFormulario(false)
+            setMensaje('')
+          }}
+          comprando={comprando}
+        />
+      )}
+
+      {mensaje && (
+        <p className={`ferre-note ${esError ? 'ferre-error' : 'ferre-exito'}`}
+          role={esError ? 'alert' : 'status'}>
+          {mensaje}
+        </p>
+      )}
     </section>
   )
 }

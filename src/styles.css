@@ -841,3 +841,1479 @@ tr:hover {
         width: 100%;
     }
 }
+
+/* Detalle del producto */
+
+.ferre-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ferre-detail img {
+  width: 100%;
+  height: 400px;
+  object-fit: contain;
+}
+
+.ferre-detail h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.ferre-detail p {
+  margin-bottom: 16px;
+}
+
+.ferre-detail .ferre-price {
+  font-size: 32px;
+}
+
+.ferre-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ferre-search input {
+  width: 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.ferre-search button {
+  padding: 10px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ferre-search button:hover {
+  background: var(--primary-hover);
+}
+
+
+/* Menú desplegable de categorías */
+
+.ferre-menu-categorias {
+  position: relative;
+}
+
+.ferre-category-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ferre-category-button:hover {
+  background: var(--primary-hover);
+}
+
+.ferre-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 240px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  z-index: 100;
+}
+
+.ferre-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ferre-dropdown button:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+/* Distribución del catálogo */
+
+.ferre-catalogo {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ferre-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.ferre-filters h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.ferre-filters h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.ferre-filters select {
+  width: 100%;
+  appearance: none;
+  
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  padding: 12px 32px 12px 12px;
+  background-position: right 12px center;
+}
+
+
+.ferre-filters button {
+  width: 100%;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+  .ferre-catalogo {
+    display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+}
+
+.ferre-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.ferre-cantidad button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.ferre-cantidad button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ferre-cantidad span {
+  font-weight: 600;
+}
+
+.ferre-relacionados {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.ferre-relacionados h2 {
+  margin-bottom: 24px;
+}
+
+.ferre-carrito-pagina {
+  max-width: 850px;
+  margin: 24px auto;
+}
+
+.ferre-carrito-pagina .ferre-cart {
+  position: static;
+  width: 100%;
+}
+
+
+.ferre-notificacion {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #15803d;
+  color: white;
+  padding: 18px 24px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1000;
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ferre-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.ferre-tabla th,
+.ferre-tabla td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ferre-tabla th {
+  background: #F1F5F9;
+}
+
+.ferre-tabla tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.ferre-admin-lista {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.ferre-admin-lista .actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: #EF4444;
+  color: white;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #DC2626;
+}
+
+.ferre-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.ferre-tabla th,
+.ferre-tabla td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ferre-tabla th {
+  background: #F1F5F9;
+}
+
+.ferre-tabla tbody tr:hover {
+  background: #F8FAFC;
+}
+
+#formulario-producto {
+  scroll-margin-top: 100px;
+}
+
+#formulario-producto {
+  scroll-margin-top: 100px;
+}
+
+.ferre-imagen-previa {
+  width: 200px;
+  height: 180px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 12px;
+}
+
+input[type="file"] {
+  cursor: pointer;
+}
+
+.ferre-notificacion.ferre-notificacion-error {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+}
+
+.ferre-notificacion-error strong,
+.ferre-notificacion-error span {
+  color: #B91C1C;
+}
+
+/* Carrusel de categorías */
+
+.ferre-carrusel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ferre-category-list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.ferre-category-list::-webkit-scrollbar {
+  display: none;
+}
+
+.ferre-category-list .ferre-category {
+  flex: 0 0 calc((100% - 72px) / 7);
+  min-width: 0;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+
+.ferre-flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ferre-flecha:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Adaptación a tablets */
+
+@media (max-width: 1024px) {
+  .ferre-category-list .ferre-category {
+    flex-basis: calc((100% - 48px) / 5);
+  }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+  .ferre-category-list .ferre-category {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+
+  .ferre-flecha {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+}
+
+/* Arrastre del carrusel */
+
+.ferre-category-list {
+  cursor: grab;
+  user-select: none;
+}
+
+.ferre-category-list .ferre-category {
+  cursor: grab;
+}
+
+.ferre-category-list.arrastrando {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.ferre-category-list.arrastrando .ferre-category {
+  cursor: grabbing;
+}
+
+.ferre-category-list img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+
+/* Formulario de compra */
+
+.ferre-formulario-compra {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.ferre-formulario-compra label {
+  text-transform: capitalize;
+}
+
+.ferre-formulario-compra input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ferre-formulario-compra .actions {
+  flex-wrap: wrap;
+}
+
+.ferre-note.ferre-error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.ferre-note.ferre-exito {
+  color: var(--success);
+  font-weight: 500;
+}
+/* Detalle de facturas */
+
+.ferre-factura-detalle {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.ferre-factura-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ferre-factura-cliente {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.ferre-factura-cliente p {
+  margin: 8px 0;
+}
+
+.ferre-factura-detalle .ferre-total {
+  margin-top: 24px;
+}
+
+.ferre-error {
+  color: var(--danger);
+}
+
+/* Paginación */
+
+.ferre-paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.ferre-paginacion span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.ferre-paginacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ferre-factura-detalle {
+  scroll-margin-top: 100px;
+}
+/* DASHBOARD */
+
+.ferre-dashboard-titulo h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.ferre-dashboard-titulo p {
+  color: var(--text-soft);
+}
+
+.ferre-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ferre-indicador {
+  border-top: 4px solid var(--primary);
+  padding: 24px;
+}
+
+.ferre-indicador:nth-child(1) {
+  border-top-color: var(--success);
+}
+
+.ferre-indicador:nth-child(3) {
+  border-top-color: var(--accent);
+}
+
+.ferre-indicador:nth-child(4) {
+  border-top-color: #7C3AED;
+}
+
+.ferre-indicador p {
+  color: var(--text-soft);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.ferre-indicador strong {
+  font-size: clamp(20px, 2vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+.ferre-dashboard-acciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ferre-dashboard-enlace {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.ferre-dashboard-enlace:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #EFF6FF;
+}
+
+.ferre-dashboard-tienda {
+  background: #111827;
+  color: white;
+}
+
+.ferre-dashboard-tienda p {
+  color: #CBD5E1;
+  margin-bottom: 24px;
+}
+
+.ferre-dashboard-tienda .btn {
+  display: inline-block;
+}
+
+@media (max-width: 1000px) {
+  .ferre-indicadores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ferre-indicadores,
+  .ferre-dashboard-acciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PÁGINA DE INICIO */
+
+.ferre-inicio-banner {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 50px;
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, #111827 0%, #111827DD 35%, transparent),
+    url('/banner.jpg') center / cover;
+  background-color: #111827;
+  color: white;
+}
+
+.ferre-banner-contenido {
+  max-width: 550px;
+}
+
+.ferre-banner-contenido span {
+  color: #FB923C;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ferre-banner-contenido h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.ferre-banner-contenido p {
+  color: #CBD5E1;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.ferre-banner-contenido .btn {
+  display: inline-block;
+}
+
+.ferre-beneficios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ferre-beneficios article {
+  text-align: center;
+  padding: 24px;
+}
+
+.ferre-beneficios h3 {
+  margin: 0 0 10px;
+}
+
+.ferre-beneficios p {
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.ferre-inicio-nosotros {
+  text-align: center;
+}
+
+.ferre-inicio-nosotros p {
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+
+.ferre-inicio-nosotros .btn {
+  display: inline-block;
+}
+
+.ferre-inicio-footer {
+  background: #111827;
+  color: white;
+  padding: 32px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.ferre-inicio-footer p {
+  color: #CBD5E1;
+}
+
+@media (max-width: 700px) {
+  .ferre-inicio-banner {
+    padding: 24px;
+    min-height: 350px;
+  }
+
+  .ferre-beneficios {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ferre-inicio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* CARRUSEL DE PRODUCTOS DESTACADOS */
+
+.ferre-productos-carrusel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ferre-inicio-productos {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 10px 0 16px;
+}
+
+.ferre-inicio-productos::-webkit-scrollbar {
+  display: none;
+}
+
+.ferre-inicio-productos > * {
+  flex: 0 0 calc((100% - 60px) / 4);
+  min-width: 0;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+
+.ferre-productos-carrusel .ferre-flecha {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1000px) {
+  .ferre-inicio-productos > * {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 700px) {
+  .ferre-inicio-productos > * {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 450px) {
+  .ferre-inicio-productos > * {
+    flex-basis: 100%;
+  }
+}
+
+/* DESCRIPCIÓN DEL PRODUCTO */
+
+.ferre-producto-descripcion {
+  margin-top: 24px;
+}
+
+.ferre-producto-descripcion p {
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.ferre-producto-especificaciones {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+/* PÁGINA DE ERROR */
+
+.ferre-error-pagina {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ferre-error-pagina .card {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 50px 24px;
+}
+
+.ferre-error-codigo {
+  font-size: 90px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.ferre-error-pagina p {
+  color: var(--text-soft);
+  margin-bottom: 30px;
+}
+
+.ferre-error-pagina .btn {
+  display: inline-block;
+}
+
+/* CARRITO PENDIENTE */
+
+.ferre-nav a.ferre-carrito-pendiente {
+  background: #15803D;
+  color: white !important;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  animation: moverCarrito 0.8s ease;
+  white-space: nowrap;
+}
+
+.ferre-nav a.ferre-carrito-pendiente:hover {
+  background: #166534;
+}
+
+@keyframes moverCarrito {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+
+  20%, 60% {
+    transform: translateX(-4px) scale(1.04);
+  }
+
+  40%, 80% {
+    transform: translateX(4px) scale(1.04);
+  }
+}
+
+/* MODAL DE CONFIRMACIÓN */
+
+.ferre-modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.ferre-modal-carrito {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  animation: aparecerModal 0.25s ease;
+}
+
+.ferre-modal-carrito h2 {
+  color: #15803D;
+  font-size: 23px;
+  margin: 0 24px 24px 0;
+}
+
+.ferre-modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.ferre-modal-producto {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ferre-modal-producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.ferre-modal-producto p {
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.ferre-modal-producto strong {
+  font-size: 26px;
+  color: #15803D;
+}
+
+.ferre-modal-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ferre-modal-acciones .btn {
+  text-align: center;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .ferre-modal-producto,
+  .ferre-modal-acciones {
+    grid-template-columns: 1fr;
+  }
+
+  .ferre-modal-carrito {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ferre-nav a.ferre-carrito-pendiente,
+  .ferre-modal-carrito {
+    animation: none;
+  }
+}
+
+
+/* CARRUSEL PUBLICITARIO PRINCIPAL */
+
+.ferre-banner-carrusel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.ferre-banner-carrusel .ferre-inicio-banner,
+.ferre-banner-carrusel .ferre-temporada {
+  height: 440px;
+  min-height: 440px;
+  box-sizing: border-box;
+  padding: 40px 65px 55px;
+  margin: 0;
+}
+
+.ferre-banner-carrusel .ferre-temporada img {
+  animation: none;
+  max-height: 300px;
+}
+
+.ferre-banner-carrusel .ferre-temporada p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ferre-banner-slide {
+  animation: cambiarBanner 0.6s ease;
+}
+
+@keyframes cambiarBanner {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* FLECHAS */
+
+.ferre-banner-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  color: white;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s;
+}
+
+.ferre-banner-flecha:hover {
+  background: #2563EB;
+}
+
+.ferre-banner-flecha.anterior {
+  left: 12px;
+}
+
+.ferre-banner-flecha.siguiente {
+  right: 12px;
+}
+
+/* INDICADORES INFERIORES */
+
+.ferre-banner-indicadores {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 20px;
+}
+
+.ferre-banner-indicadores button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #CBD5E1;
+  cursor: pointer;
+  transition: width 0.3s;
+}
+
+.ferre-banner-indicadores button.active {
+  width: 28px;
+  background: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .ferre-banner-carrusel .ferre-inicio-banner,
+  .ferre-banner-carrusel .ferre-temporada {
+    height: 620px;
+    min-height: 620px;
+    padding: 30px 40px 50px;
+  }
+
+  .ferre-banner-carrusel .ferre-temporada img {
+    height: 180px;
+  }
+
+  .ferre-banner-flecha {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ferre-banner-flecha.anterior {
+    left: 5px;
+  }
+
+  .ferre-banner-flecha.siguiente {
+    right: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ferre-banner-slide {
+    animation: none;
+  }
+}
+
+/* BANNER PRODUCTO DE TEMPORADA */
+
+.ferre-banner-carrusel .ferre-temporada {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(
+    110deg,
+    #111827 0%,
+    #1E293B 55%,
+    #EAB308 55%,
+    #FACC15 100%
+  );
+  color: white;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.ferre-temporada-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+.ferre-temporada-contenido span {
+  display: inline-block;
+  color: #FACC15;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.ferre-temporada h2 {
+  font-size: clamp(28px, 3.5vw, 46px);
+  line-height: 1.1;
+  color: white;
+  margin: 0 0 18px;
+}
+
+.ferre-temporada h3 {
+  color: white;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.ferre-temporada p {
+  color: #CBD5E1;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.ferre-temporada strong {
+  display: block;
+  color: #FACC15;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.ferre-temporada .ferre-temporada-btn {
+  display: inline-block;
+  background: #FACC15;
+  color: #111827;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.ferre-temporada .ferre-temporada-btn:hover {
+  background: #EAB308;
+}
+
+.ferre-temporada-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ferre-banner-carrusel .ferre-temporada-imagen img {
+  width: 100%;
+  height: 320px;
+  max-height: 320px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  background: transparent;
+  animation: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .ferre-banner-carrusel .ferre-temporada {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    background: linear-gradient(
+      180deg,
+      #111827 0%,
+      #1E293B 65%,
+      #FACC15 65%
+    );
+  }
+
+  .ferre-banner-carrusel .ferre-temporada-imagen img {
+    height: 180px;
+  }
+
+  .ferre-temporada h2 {
+    font-size: 30px;
+  }
+
+  .ferre-temporada strong {
+    font-size: 28px;
+  }
+}
+
+.ferre-temporada-imagen {
+  overflow: hidden;
+}
+
+.ferre-banner-carrusel .ferre-temporada-imagen img {
+  transform: scale(1.5);
+}
+
+/* CORRECCIÓN DEL ANCHO DE INICIO */
+
+.container.ferre-main {
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ferre-main > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ferre-productos-carrusel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ferre-inicio-productos {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.ferre-category-list {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.ferre-banner-carrusel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ferre-inicio-productos > * {
+  flex: 0 0 calc((100% - 60px) / 4);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .ferre-inicio-productos > * {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 700px) {
+  .ferre-inicio-productos > * {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 450px) {
+  .ferre-inicio-productos > * {
+    flex-basis: 100%;
+  }
+}
+
+.ferre-producto-descripcion {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  height: 3em;
+}
+
+/* DESCRIPCIÓN CORTA DE LAS TARJETAS */
+
+.ferre-producto-descripcion {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  height: 3em;
+  flex-shrink: 0;
+}
+
+/* ENLACE VER DETALLES */
+
+.ferre-ver-detalles {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.ferre-ver-detalles:hover {
+  text-decoration: underline;
+}
+
+/* RESUMEN DEL PRODUCTO */
+
+.ferre-detalle-resumen {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* DESCRIPCIÓN COMPLETA */
+
+.ferre-descripcion-completa {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  scroll-margin-top: 110px;
+}
+
+.ferre-descripcion-completa h2 {
+  font-size: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.ferre-descripcion-completa p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* DESCRIPCIÓN DEL MODAL DE COMPRA */
+
+.ferre-modal-producto p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.ferre-producto-especificaciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: #F1F5F9;
+  border-radius: 12px;
+}
+
+.ferre-producto-especificaciones p {
+  margin: 0;
+}
+
+/* ADMINISTRACIÓN DE PRODUCTOS */
+
+#formulario-producto {
+  scroll-margin-top: 110px;
+}
+
+.ferre-admin-filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.ferre-admin-producto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 180px;
+}
+
+.ferre-admin-producto img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.ferre-stock {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ferre-stock.disponible {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.ferre-stock.bajo {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.ferre-stock.agotado {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.ferre-sin-productos {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-soft);
+}
+
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group textarea:focus {
+  outline: 2px solid var(--primary);
+}
+
+@media (max-width: 768px) {
+  .ferre-admin-filtros {
+    grid-template-columns: 1fr;
+  }
+}
