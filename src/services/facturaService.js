@@ -1,4 +1,6 @@
-const API = 'http://localhost:8080/api/factura/'
+import { getApiUrl } from '../Config/environment'
+
+const API = `${getApiUrl()}/api/factura/`
 
 export async function listarFacturas() {
   const respuesta = await fetch(API)

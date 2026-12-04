@@ -1,4 +1,6 @@
-const API = 'http://localhost:8080/api/dashboard/'
+import { getApiUrl } from '../Config/environment'
+
+const API = `${getApiUrl()}/api/dashboard/`
 
 export async function consultarDashboard() {
   const respuesta = await fetch(API)

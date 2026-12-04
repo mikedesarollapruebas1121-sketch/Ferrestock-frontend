@@ -1,4 +1,6 @@
-const API = 'http://localhost:8080/api/producto/'
+import { getApiUrl } from '../Config/environment'
+
+const API = `${getApiUrl()}/api/producto/`
 
 async function peticion(ruta = '', metodo = 'GET', datos) {
   const respuesta = await fetch(API + ruta, {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { getApiUrl } from '../Config/environment'
 
 export default function Login({ iniciarSesion }) {
   const [correo, setCorreo] = useState('')
@@ -14,7 +15,7 @@ export default function Login({ iniciarSesion }) {
     setCargando(true)
 
     try {
-      const respuesta = await fetch('http://localhost:8080/api/usuario/login', {
+      const respuesta = await fetch(`${getApiUrl()}/api/usuario/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo, contrasenal: contrasena })

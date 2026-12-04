@@ -1,5 +1,7 @@
+import { getApiUrl } from '../Config/environment'
+
 export default function crudService(recurso) {
-  const API = `http://localhost:8080/api/${recurso}/`
+  const API = `${getApiUrl()}/api/${recurso}/`
 
   async function peticion(ruta = '', metodo = 'GET', datos) {
     const respuesta = await fetch(API + ruta, {
